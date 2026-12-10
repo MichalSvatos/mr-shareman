@@ -1,3 +1,96 @@
+// SERVICE WORKER ---------------------------------------------
+// Deliberately first: registration and the banner must run before
+// any app code that could throw, or a broken page can't update itself.
+// The worker itself lives in ./sw.js.
+
+const updateBanner = document.querySelector('.js-update-banner')
+const versionEl = document.querySelector('.js-version')
+
+function showUpdateBanner() {
+	updateBanner.classList.add('is-visible')
+}
+
+// The user tapped Reload in the banner:
+// let the waiting worker take over, then reload once it controls the page.
+async function applyUpdate() {
+	const reg = await navigator.serviceWorker.getRegistration()
+	const waiting = reg && reg.waiting
+
+	if (!waiting) {
+		location.reload()
+		return
+	}
+
+	waiting.postMessage('SKIP_WAITING')
+
+	const reload = () => location.reload()
+	navigator.serviceWorker.addEventListener('controllerchange', reload, { once: true })
+
+	// Safety net in case controllerchange never fires
+	setTimeout(reload, 3000)
+}
+
+async function registerSW() {
+	if (!('serviceWorker' in navigator)) return
+
+	let reg
+	try {
+		reg = await navigator.serviceWorker.register('./sw.js', { scope: './' })
+	} catch (e) {
+		console.log('SW registration failed', e)
+		return
+	}
+
+	// A new worker arrives while this page is open -> it waits -> show the banner
+	reg.addEventListener('updatefound', () => {
+		const newWorker = reg.installing
+		if (!newWorker) return
+
+		const onInstalled = () => {
+			if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+				showUpdateBanner()
+			}
+		}
+
+		// The worker may already be installed by the time we listen
+		onInstalled()
+		newWorker.addEventListener('statechange', onInstalled)
+	})
+
+	// A newer version is already waiting when the page loads -> show the banner
+	if (reg.waiting) {
+		showUpdateBanner()
+	}
+
+	// A newer worker took control while this page was open
+	// (e.g. the user reloaded in another tab).
+	// oldValue guards against a plain first install (null -> new).
+	navigator.serviceWorker.addEventListener('controllerchange', (e) => {
+		if (e.oldValue && e.newValue && e.oldValue !== e.newValue) {
+			showUpdateBanner()
+		}
+	})
+
+	// Don't wait for the browser's periodic check
+	reg.update()
+}
+
+window.addEventListener('load', () => {
+	registerSW()
+})
+
+document.querySelector('.js-update-reload')?.addEventListener('click', applyUpdate)
+
+// Footer version - read from sw.js so the number lives in one
+// place; the static fallback stays when it can't be read (e.g. offline, file:// dev).
+fetch('sw.js')
+	.then((r) => (r.ok ? r.text() : Promise.reject()))
+	.then((t) => {
+		const m = t.match(/CACHE_VERSION\s*=\s*'([^']+)'/)
+		if (m && versionEl) versionEl.textContent = m[1]
+	})
+	.catch(() => {})
+
 const form = document.getElementById('form')
 const message = document.querySelector('.app__message')
 const modalWindow = document.querySelector('.js-modal')
@@ -151,98 +244,3 @@ if (form) {
 	onLoadFocus(textarea)
 	modalHandler()
 }
-
-// SERVICE WORKER ---------------------------------------------
-// The worker itself lives in ./sw.js.
-
-const updateBanner = document.querySelector('.js-update-banner')
-const versionEl = document.querySelector('.js-version')
-
-function showUpdateBanner() {
-	updateBanner.classList.add('is-visible')
-}
-
-function hideUpdateBanner() {
-	updateBanner.classList.remove('is-visible')
-}
-
-// The user tapped Reload in the banner:
-// let the waiting worker take over, then reload once it controls the page.
-async function applyUpdate() {
-	const reg = await navigator.serviceWorker.getRegistration()
-	const waiting = reg && reg.waiting
-
-	if (!waiting) {
-		location.reload()
-		return
-	}
-
-	waiting.postMessage('SKIP_WAITING')
-
-	const reload = () => location.reload()
-	navigator.serviceWorker.addEventListener('controllerchange', reload, { once: true })
-
-	// Safety net in case controllerchange never fires
-	setTimeout(reload, 3000)
-}
-
-async function registerSW() {
-	if (!('serviceWorker' in navigator)) return
-
-	let reg
-	try {
-		reg = await navigator.serviceWorker.register('./sw.js', { scope: './' })
-	} catch (e) {
-		console.log('SW registration failed', e)
-		return
-	}
-
-	// A new worker arrives while this page is open -> it waits -> show the banner
-	reg.addEventListener('updatefound', () => {
-		const newWorker = reg.installing
-		if (!newWorker) return
-
-		const onInstalled = () => {
-			if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-				showUpdateBanner()
-			}
-		}
-
-		// The worker may already be installed by the time we listen
-		onInstalled()
-		newWorker.addEventListener('statechange', onInstalled)
-	})
-
-	// A newer version is already waiting when the page loads -> show the banner
-	if (reg.waiting) {
-		showUpdateBanner()
-	}
-
-	// A newer worker took control while this page was open
-	// (e.g. the user reloaded in another tab).
-	// oldValue guards against a plain first install (null -> new).
-	navigator.serviceWorker.addEventListener('controllerchange', (e) => {
-		if (e.oldValue && e.newValue && e.oldValue !== e.newValue) {
-			showUpdateBanner()
-		}
-	})
-
-	// Don't wait for the browser's periodic check
-	reg.update()
-}
-
-window.addEventListener('load', () => {
-	registerSW()
-})
-
-document.querySelector('.js-update-reload').addEventListener('click', applyUpdate)
-
-// Footer version - read from sw.js so the number lives in one
-// place; the static fallback stays when it can't be read (e.g. offline, file:// dev).
-fetch('sw.js')
-	.then((r) => (r.ok ? r.text() : Promise.reject()))
-	.then((t) => {
-		const m = t.match(/CACHE_VERSION\s*=\s*'([^']+)'/)
-		if (m) versionEl.textContent = m[1]
-	})
-	.catch(() => {})
