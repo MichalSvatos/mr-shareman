@@ -9,6 +9,11 @@ Ever handed someone your email and watched them type it in, character by charact
 [![bIOYu4.md.png](https://iili.io/bIOYu4.md.png)](https://michalsvatos.github.io/mr-shareman)
 
 ## Changelog
+### v1.5.4
+- FIX - proper multi-line support in the modal
+- FIX - footer behavior (flex)
+- UX - bigger `font-size`
+
 ### v1.5.3
 -  FIX - moved SW registration to the top of app.js so a page-level JS error can no longer kill the update banner
 
