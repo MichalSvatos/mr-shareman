@@ -12,7 +12,6 @@ const modalHandler = () => {
 
 	closeModal(modalWindow)
 	buttonSwitch(modalWindow)
-	fullscreen()
 	fontSizeChanger(modalBody)
 }
 
@@ -71,47 +70,6 @@ const buttonSwitch = (modalWindow) => {
 				modalWindow.classList.toggle('lights-on')
 			}
 		})
-	})
-}
-
-const toggleFullScreen = () => {
-	// Thanks https://web.dev/native-hardware-fullscreen/
-	const doc = window.document;
-	const docEl = doc.documentElement;
-
-	const requestFullScreen =
-		docEl.requestFullscreen ||
-		docEl.mozRequestFullScreen ||
-		docEl.webkitRequestFullScreen ||
-		docEl.msRequestFullscreen;
-
-	const cancelFullScreen =
-		doc.exitFullscreen ||
-		doc.mozCancelFullScreen ||
-		doc.webkitExitFullscreen ||
-		doc.msExitFullscreen;
-
-	if (
-		!doc.fullscreenElement &&
-		!doc.mozFullScreenElement &&
-		!doc.webkitFullscreenElement &&
-		!doc.msFullscreenElement
-	) {
-		requestFullScreen.call(docEl);
-
-	} else {
-		cancelFullScreen.call(doc);
-
-	}
-}
-
-const fullscreen = () => {
-	const fullscreenButton = document.querySelector('.js-modal-fullscreen')
-
-	fullscreenButton.addEventListener('click', () => {
-		fullscreenButton.classList.toggle('is-active')
-
-		toggleFullScreen()
 	})
 }
 

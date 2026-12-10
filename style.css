@@ -477,10 +477,12 @@ body::after {
 	top: max(calc(var(--gap) / 2), env(safe-area-inset-top) + calc(var(--gap) / 2));
 }
 
+/* Fullscreen button - kept for a future feature
 .modal__button--fullscreen {
 	left: calc(var(--gap) / 2);
 	top: max(calc(var(--gap) / 2), env(safe-area-inset-top) + calc(var(--gap) / 2));
 }
+*/
 
 .modal__button--lights,
 .modal__button--qr {

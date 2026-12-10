@@ -9,6 +9,9 @@ Ever handed someone your email and watched them type it in, character by charact
 [![bIOYu4.md.png](https://iili.io/bIOYu4.md.png)](https://michalsvatos.github.io/mr-shareman)
 
 ## Changelog
+### v1.5.2
+- FIX - fullscreen button removed since the app is already fullscreen
+
 ### v1.5.1
 - FIX - PWA true fullscreen
 
