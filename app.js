@@ -230,6 +230,7 @@ if (form) {
 	btnScreen.addEventListener('click', () => {
 		if (!textarea.value) return
 
+		recordRecent(textarea.value)
 		qrCodeButton.setAttribute("data-value", textarea.value)
 		openModal(modalWindow, textarea.value)
 	})
@@ -243,4 +244,82 @@ if (form) {
 
 	onLoadFocus(textarea)
 	modalHandler()
+}
+
+// RECENT -----------------------------------------------------
+// The last few shared messages, kept in localStorage so a
+// repeated share (an email, a number, a code) is one tap away.
+const RECENT_KEY = 'mr-shareman.recent'
+const RECENT_MAX = 5
+const recentWrap = document.querySelector('.js-recent')
+const recentList = document.querySelector('.js-recent-list')
+
+const loadRecents = () => {
+	try {
+		const list = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]')
+		return Array.isArray(list) ? list.filter((v) => typeof v === 'string' && v.trim()) : []
+	} catch (e) {
+		return []
+	}
+}
+
+const saveRecents = (list) => {
+	try {
+		localStorage.setItem(RECENT_KEY, JSON.stringify(list))
+	} catch (e) {
+		// storage unavailable (private mode, blocked) - recents simply won't persist
+	}
+}
+
+const recordRecent = (value) => {
+	if (!value.trim()) return
+
+	const list = loadRecents().filter((v) => v !== value)
+	list.unshift(value)
+	saveRecents(list.slice(0, RECENT_MAX))
+	renderRecents()
+}
+
+const renderRecents = () => {
+	if (!recentWrap || !recentList) return
+
+	const list = loadRecents()
+	recentWrap.hidden = list.length === 0
+	recentList.innerHTML = ''
+
+	list.forEach((value) => {
+		const chip = document.createElement('div')
+		chip.className = 'app__recent-chip'
+
+		const fill = document.createElement('button')
+		fill.type = 'button'
+		fill.className = 'app__recent-chip-text'
+		fill.textContent = value
+		fill.title = value
+		fill.addEventListener('click', () => {
+			const textarea = document.getElementById('text')
+			if (!textarea) return
+
+			textarea.value = value
+			textarea.dispatchEvent(new Event('input'))
+			textarea.focus()
+		})
+
+		const remove = document.createElement('button')
+		remove.type = 'button'
+		remove.className = 'app__recent-chip-remove'
+		remove.textContent = '✕'
+		remove.setAttribute('aria-label', 'Remove recent message')
+		remove.addEventListener('click', () => {
+			saveRecents(loadRecents().filter((v) => v !== value))
+			renderRecents()
+		})
+
+		chip.append(fill, remove)
+		recentList.append(chip)
+	})
+}
+
+if (recentWrap) {
+	renderRecents()
 }

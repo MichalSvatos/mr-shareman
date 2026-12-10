@@ -335,6 +335,87 @@ body::after {
 	cursor: not-allowed;
 }
 
+/* -- recent messages */
+.app__recent {
+	margin-top: var(--gap);
+}
+
+.app__recent-label {
+	color: rgb(var(--color-primary));
+	font-size: .875rem;
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+}
+
+.app__recent-list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--gap25);
+	margin-top: var(--gap25);
+}
+
+.app__recent-chip {
+	display: inline-flex;
+	align-items: stretch;
+	max-width: 100%;
+	border: 2px dashed rgb(var(--color-primary) / 25%);
+	background-color: rgb(var(--color-tertiary));
+	justify-content: space-between;
+}
+
+.app__recent-chip-text,
+.app__recent-chip-remove {
+	-webkit-appearance: none;
+	appearance: none;
+	background-color: transparent;
+	border: 0;
+	font-family: var(--font-primary);
+	font-size: .875rem;
+	cursor: pointer;
+	transform: translate3d(0, 0, 0); /* iOS Safari fix ... */
+	padding: var(--gap25) var(--gap50);
+
+	/* UX - bigger labels for touch screen devices */
+	@media (pointer:coarse) {
+		padding: var(--gap50) var(--gap50);
+	}
+}
+
+.app__recent-chip-text {
+	text-align: left;
+	color: rgb(var(--color-primary));
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	flex-grow: 1;
+	width: 10rem;
+	transition:
+		color var(--timing) var(--easing),
+		text-shadow var(--timing) var(--easing);
+}
+
+.app__recent-chip-remove {
+	border-left: 2px dashed rgb(var(--color-primary) / 25%);
+	color: rgb(var(--color-supplement-02));
+	transition: color var(--timing) var(--easing);
+}
+
+.app__recent-chip:hover {
+	border-color: rgb(var(--color-primary));
+}
+
+.app__recent-chip:hover .app__recent-chip-text {
+	color: #ffffff;
+	text-shadow: 0 0 7px rgb(var(--color-primary));
+}
+
+.app__recent-chip-remove:hover {
+	color: rgb(var(--color-supplement-01));
+	border-color: rgb(var(--color-primary));
+	background: rgb(var(--color-secondary));
+}
+
 .update-banner__button {
 	border: 2px dashed rgb(var(--color-primary) / 75%);
 	text-align: center;
