@@ -2,35 +2,46 @@
 <html lang="en">
 <head>
 	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, user-scalable=yes, initial-scale=1.0, maximum-scale=1">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 	<meta http-equiv="X-UA-Compatible" content="ie=edge">
 
 	<title>Mr. Shareman - show me your screen</title>
-	<meta name="description" content="Quickly present your text in a large, readable format. Ideal for sharing email addresses and other details.">
+	<meta name="description" content="Type or paste your text and show it big and readable on your screen. Perfect for sharing your email, phone number, or anything else. QR codes included.">
 
 	<!-- Favicons -->
-	<link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png?v=1.4.1">
-	<link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png?v=1.4.1">
-	<link rel="icon" type="image/png" sizes="16x16" href="./images/favicon-16x16.png?v=1.4.1">
-	<link rel="manifest" href="./manifest.json?v=1.4.1">
-	<link rel="mask-icon" href="./images/safari-pinned-tab.svg?v=1.4.1" color="#08180b">
+	<link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="./images/favicon-16x16.png">
+	<link rel="manifest" href="./manifest.json">
+	<link rel="mask-icon" href="./images/safari-pinned-tab.svg" color="#08180b">
 	<meta name="msapplication-TileColor" content="#00a300">
 	<meta name="theme-color" content="#08180b">
 
 	<!-- Open Graph Meta Tags for Social Media -->
 	<meta property="og:site_name" content="Mr. Shareman">
 	<meta property="og:title" content="Mr. Shareman - show me your screen">
-	<meta property="og:description" content="Quickly present your text in a large, readable format. Ideal for sharing email addresses and other details.">
-	<meta property="og:image" content="./images/meta/og-image-1200x630.png">
+	<meta property="og:description" content="Type or paste your text and show it big and readable on your screen. Perfect for sharing your email, phone number, or anything else. QR codes included.">
+	<meta property="og:image" content="https://michalsvatos.github.io/mr-shareman/images/meta/og-image-1200x630.png">
 	<meta property="og:image:alt" content="Mr. Shareman (preview image)">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
 	<meta property="og:url" content="https://michalsvatos.github.io/mr-shareman/">
 	<meta property="og:type" content="website">
 
+	<!-- Twitter Card (image must stay absolute - scrapers ignore relative paths) -->
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Mr. Shareman - show me your screen">
+	<meta name="twitter:description" content="Type or paste your text and show it big and readable on your screen. Perfect for sharing your email, phone number, or anything else. QR codes included.">
+	<meta name="twitter:image" content="https://michalsvatos.github.io/mr-shareman/images/meta/og-image-1200x630.png">
+
+	<!-- Standalone PWA behavior -->
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-title" content="Mr. Shareman">
+	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
 	<!-- #CSS -->
-	<link rel="stylesheet" href="./style.css?v=1.4.1">
-	<link rel="manifest" href="./manifest.json?v=1.4.1">
+	<link rel="stylesheet" href="./style.css">
 </head>
 <body>
 <div class="glares"></div>
@@ -56,21 +67,21 @@
 	</div>
 	<div class="app__desc">
 		<p>
-			Write/paste something, push the button and show your screen. Simple.
+			Write or paste something, push the button, show your screen. That's it.
 		</p>
 		<p>
-			// Also works offline right from your homescreen as a Progressive Web Application (PWA)
+			// no app store: add to homescreen, works offline
 		</p>
 	</div>
 </div>
 <footer class="footer">
 	<p>
-		⇾ ~ made with ♥ for coding by Michal&nbsp;Svatos | No&nbsp;cookies, no&nbsp;tracking!
+		⇾ ~ made with ♥ for coding by <a href="https://svatos.dev" target="_blank" rel="noopener">Michal&nbsp;Svatos</a> | No&nbsp;cookies, no&nbsp;tracking!
 		<br>
-		<a href="https://github.com/MichalSvatos/mr-shareman" target="_blank" rel="noopener">Source code</a> (v1.4.1) | Icons by <a href="https://github.com/iconoir-icons/iconoir" target="_blank" rel="noopener">iconoir</a>
+		<a href="https://github.com/MichalSvatos/mr-shareman" target="_blank" rel="noopener">Source code</a> (<a href="https://github.com/MichalSvatos/mr-shareman#changelog" target="_blank"><span class="js-version">Changelog</span></a>) | Icons by <a href="https://github.com/iconoir-icons/iconoir" target="_blank" rel="noopener">iconoir</a>
 	</p>
 </footer>
-<div class="modal js-modal">
+<div class="modal js-modal" role="dialog" aria-modal="true" aria-label="Shared text" tabindex="-1">
 	<button class="modal__button modal__button--close js-modal-close">
 		<svg width="24" height="24" stroke-width="1.5" fill="none" xmlns="http://www.w3.org/2000/svg" color="currentColor">
 			<path d="M6.758 17.243 12.001 12m5.243-5.243L12 12m0 0L6.758 6.757M12.001 12l5.243 5.243" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
@@ -108,32 +119,16 @@
 	<button class="modal__button modal__button--font-size js-modal-font-size" data-font-size-action="decrease">
 		<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke-width="1.5" color="currentColor" width="24" height="24" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M6 12h12"/></svg>
 	</button>
-	<div class="modal__body js-modal-body" data-font-size="100">
+	<div class="modal__body js-modal-body" data-font-size="100" tabindex="0">
 		<!-- filled by JS -->
 	</div>
 	<div id="qr-code-container"></div>
 </div>
-<script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
-<script src="./script.js?v=1.4.1"></script>
-<script>
-	window.addEventListener('load', () => {
-		registerSW();
-	});
-
-	// Register the Service Worker
-	async function registerSW() {
-		if ('serviceWorker' in navigator) {
-			try {
-				await navigator
-				.serviceWorker
-				.register('/mr-shareman/serviceworker.js', {scope: '/mr-shareman/'});
-
-			} catch (e) {
-				console.log('SW registration failed');
-
-			}
-		}
-	}
-</script>
+<div class="update-banner js-update-banner" role="status">
+	<span class="update-banner__text">New update available.</span>
+	<button class="app__button update-banner__button js-update-reload">Reload</button>
+</div>
+<script src="./qrcode.min.js"></script>
+<script src="./app.js"></script>
 </body>
 </html>

@@ -4,9 +4,9 @@
 	"start_url": "index.html",
 	"display": "standalone",
 	"background_color": "#08180b",
-	"theme_color": "#000000",
+	"theme_color": "#08180b",
 	"scope": ".",
-	"description": "Quickly present your text in a large, readable format. Ideal for sharing email addresses and other details.",
+	"description": "Type or paste your text and show it big and readable on your screen. Perfect for sharing your email, phone number, or anything else. QR codes included.",
 	"icons": [
 		{
 			"src": "./images/android-chrome-192x192.png",

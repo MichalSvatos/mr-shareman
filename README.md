@@ -1,14 +1,26 @@
 # Mr. Shareman
 ***
-Have you ever been in the situation in which you need to give someone your contact information, but struggling to do so because you left home you business card? There must be an app for that, right?
+Ever handed someone your email and watched them type it in, character by character, probably getting it wrong?
 
-**Well, it is now :)** I coded and designed Mr. Shareman. Simple PWA to help you to quickly share/show text on the screen of your device. You can generate QR code as well.
+**Now there's an app for that :)** I coded and designed Mr. Shareman - a simple web app that shows your text big and readable on your screen. QR codes included.
 
 [michalsvatos.github.io/mr-shareman](https://michalsvatos.github.io/mr-shareman)
 
 [![bIOYu4.md.png](https://iili.io/bIOYu4.md.png)](https://michalsvatos.github.io/mr-shareman)
 
 ## Changelog
+### v1.5.0
+- NEW - new service worker (caching, "new update available" banner, proper PWA install)
+- NEW - OG:data
+- NEW - various copy
+- NEW - dynamic version in the footer
+- NEW - disabled button states
+- FIX - self-host **qrcodejs** (rawgit CDN shut down); QR code now works offline
+- FIX - single source of truth for the `font-size`
+- FIX - consistent close behavior new `hideModal()` (hide modal + clear QR code + unlight QR button)
+- FIX - modal has propper attributes `role="dialog" aria-modal="true" aria-label="Shared text" tabindex="-1"`
+- FIX - modal `font-weight` (600 -> 700)
+
 ### v1.4.1
 - NEW - Open Graph
 
@@ -51,7 +63,12 @@ Have you ever been in the situation in which you need to give someone your conta
 - First version with basic functionality
 - Some bugfixes and tweaks included
 
-## Known issues
-- Fullscreen doesn't work on iOS devices
+## Like my work?️
+Just **spread the word**. But if you feel like it, any donations are highly appreciated ❤️!
 
+#### Monero
+![Monero QR code](https://github.com/MichalSvatos/pi-hole-star-trek-picard/raw/main/imgs/qr-monero.png)
+`82cdV2a1RU34pnv7x4tQtV4pTv1wgM5DjFEM1SQz8keF2z6ZidSbpNq51p8S3NMdYwh5PecSRBuSkAthbEmJUisoHVj6W8o`
 
+#### Ko-fi
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/N4N01UB2M9)

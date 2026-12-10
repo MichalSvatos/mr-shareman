@@ -11,10 +11,16 @@
 
 	/* -- spacing */
 	--gap: 1.6rem;
+	--gap50: calc(var(--gap) / 2);
+	--gap25: calc(var(--gap) / 4);
 
 	/* -- misc */
 	--timing: 350ms;
 	--easing: ease-in-out;
+}
+
+.update-banner.is-visible {
+	display: block;
 }
 
 *,
@@ -232,7 +238,7 @@ body::after {
 /* -- shadow text */
 .app__subtitle::after {
 	content: attr(data-title);
-	color: violet;
+	color: rgb(var(--color-secondary));
 	text-shadow: 0 0 15px rgb(var(--color-primary));
 	opacity: .75;
 	position: absolute;
@@ -259,7 +265,7 @@ body::after {
 	color: rgb(var(--color-primary));
 	padding: calc(var(--gap) / 2) calc(var(--gap) / 2);
 	transition: box-shadow var(--timing) var(--easing);
-	caret: rgb(var(--color-primary)) block;
+	caret-color: rgb(var(--color-primary));
 }
 
 .app__textarea:focus {
@@ -277,7 +283,7 @@ body::after {
 	margin-top: 0;
 }
 
-.app__message[data-visiblity="visible"] {
+.app__message[data-visibility="visible"] {
 	display: block;
 }
 
@@ -319,6 +325,17 @@ body::after {
 	color: #ffffff;
 }
 
+.app__button:disabled {
+	opacity: .35;
+	cursor: not-allowed;
+}
+
+.update-banner__button {
+	border: 2px dashed rgb(var(--color-primary) / 75%);
+	text-align: center;
+	background-color: rgb(var(--color-tertiary));
+}
+
 /* APP DESCRIPTION
    ========================================================== */
 .app__desc {
@@ -354,6 +371,22 @@ body::after {
 	display: flex;
 }
 
+/* Full-screen dialog: the global *:focus-visible rule would
+   recolor the whole screen, so the modal keeps its own colors */
+.modal:focus-visible,
+.modal__body:focus-visible {
+	color: rgb(var(--color-primary)) !important;
+}
+
+.modal.lights-on:focus-visible,
+.modal.lights-on .modal__body:focus-visible {
+	color: rgb(var(--color-secondary)) !important;
+}
+
+.modal:focus-visible {
+	outline: none;
+}
+
 .modal.lights-on {
 	background-color: #fff;
 	color: rgb(var(--color-secondary));
@@ -370,7 +403,7 @@ body::after {
 
 .modal__body {
 	word-break: break-word;
-	font-weight: 600;
+	font-weight: 700;
 	max-height: calc(100vh - (var(--gap) * 6));
 	letter-spacing: .05rem;
 	overflow: hidden;
@@ -467,6 +500,10 @@ body::after {
 	right: calc(var(--gap) * 3);
 }
 
+.modal:focus {
+	outline: none
+}
+
 /* QR CODE
    ========================================================== */
 [id="qr-code-container"]:not(:empty) {
@@ -519,4 +556,21 @@ body::after {
 .footer a {
 	color: rgb(var(--color-supplement-02));
 	transition: color var(--timing) var(--easing);
+}
+
+/* NEW VERSION BANNER
+   ========================================================== */
+.update-banner {
+	position: fixed;
+    top: var(--gap);
+    z-index: 30;
+    padding: var(--gap25) var(--gap);
+    background-color: rgb(var(--color-tertiary));
+    outline: 3px solid rgba(var(--color-primary) / 30%);
+	border: 2px dashed rgba(var(--color-primary) / 25%);
+    box-shadow: 0 0 20px -4px rgb(var(--color-primary));
+    text-transform: uppercase;
+    font-size: .85rem;
+    letter-spacing: 1px;
+	display: none; /* hidden by default */
 }
