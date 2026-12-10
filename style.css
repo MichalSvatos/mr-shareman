@@ -73,7 +73,8 @@ body {
 	flex-direction: column;
 	width: 100%;
 	min-height: 100vh;
-	padding: calc(var(--gap) * 3) var(--gap);
+	/* edge-to-edge (PWA fullscreen): keep content out of the status bar / gesture area */
+	padding: max(calc(var(--gap) * 3), env(safe-area-inset-top) + var(--gap)) var(--gap) max(calc(var(--gap) * 3), env(safe-area-inset-bottom) + var(--gap)) var(--gap);
 	margin: 0;
 	text-align: center;
 	line-height: 1.3;
@@ -473,18 +474,18 @@ body::after {
 
 .modal__button--close {
 	right: calc(var(--gap) / 2);
-	top: calc(var(--gap) / 2);
+	top: max(calc(var(--gap) / 2), env(safe-area-inset-top) + calc(var(--gap) / 2));
 }
 
 .modal__button--fullscreen {
 	left: calc(var(--gap) / 2);
-	top: calc(var(--gap) / 2);
+	top: max(calc(var(--gap) / 2), env(safe-area-inset-top) + calc(var(--gap) / 2));
 }
 
 .modal__button--lights,
 .modal__button--qr {
 	left: calc(var(--gap) / 2);
-	bottom: calc(var(--gap) / 2);
+	bottom: max(calc(var(--gap) / 2), env(safe-area-inset-bottom) + calc(var(--gap) / 2));
 }
 
 .modal__button--qr {
@@ -493,7 +494,7 @@ body::after {
 
 .modal__button--font-size {
 	right: calc(var(--gap) / 2);
-	bottom: calc(var(--gap) / 2);
+	bottom: max(calc(var(--gap) / 2), env(safe-area-inset-bottom) + calc(var(--gap) / 2));
 }
 
 .modal__button--font-size + .modal__button--font-size {
@@ -543,7 +544,7 @@ body::after {
 	.footer {
 		position: fixed;
 		left: 50%;
-		bottom: calc(var(--gap) / 2);
+		bottom: max(calc(var(--gap) / 2), env(safe-area-inset-bottom) + calc(var(--gap) / 2));
 		translate: -50% 0;
 	}
 }
@@ -562,7 +563,7 @@ body::after {
    ========================================================== */
 .update-banner {
 	position: fixed;
-    top: var(--gap);
+    top: max(var(--gap), env(safe-area-inset-top) + var(--gap50));
     z-index: 30;
     padding: var(--gap25) var(--gap);
     background-color: rgb(var(--color-tertiary));

@@ -9,6 +9,9 @@ Ever handed someone your email and watched them type it in, character by charact
 [![bIOYu4.md.png](https://iili.io/bIOYu4.md.png)](https://michalsvatos.github.io/mr-shareman)
 
 ## Changelog
+### v1.5.1
+- FIX - PWA true fullscreen
+
 ### v1.5.0
 - NEW - new service worker (caching, "new update available" banner, proper PWA install)
 - NEW - OG:data
