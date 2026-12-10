@@ -98,8 +98,12 @@ const modalBody = document.querySelector('.js-modal-body')
 const qrCodeContainer = document.getElementById('qr-code-container')
 const qrCodeButton = document.querySelector('.js-modal-qr')
 const btnScreen = document.querySelector('.js-button-screen')
+const modalStatus = document.querySelector('.js-modal-status')
 
 // MODAL ------------------------------------------------------
+const SIGNAL_TEXT = '> SIGNAL: TEXT'
+const SIGNAL_QR = '> SIGNAL: QR LOCKED'
+
 const modalHandler = () => {
 	if (!modalWindow) return
 
@@ -114,6 +118,9 @@ const openModal = (modalWindow, value) => {
 	modalBody.textContent = value
 	modalWindow.classList.add('is-visible')
 	modalWindow.focus()
+
+	// a fresh open is always text-only (hideModal drops the QR)
+	if (modalStatus) modalStatus.textContent = SIGNAL_TEXT
 }
 
 // Shared by the close button and ESC: hide the modal and drop the QR state
@@ -156,6 +163,11 @@ const buttonSwitch = (modalWindow) => {
 				} else {
 					qrCodeContainer.innerHTML = ""
 
+				}
+
+				// derive from reality: is a QR actually on screen?
+				if (modalStatus) {
+					modalStatus.textContent = qrCodeContainer.innerHTML === "" ? SIGNAL_TEXT : SIGNAL_QR
 				}
 			}
 
@@ -210,11 +222,28 @@ const onLoadFocus = (textarea) => {
 if (form) {
 	const textarea = document.getElementById('text')
 	const btnClear = document.querySelector('.js-button-clear')
+	const formStatus = document.querySelector('.js-form-status')
 	const maxChars = Number(form.dataset.length)
+
+	// the readout comments on how much you're carrying
+	const memWord = (len) => {
+		if (len === 0) return 'fasting'
+		if (len <= 30) return 'crumb'
+		if (len <= 70) return 'snack'
+		if (len <= 110) return 'lunch'
+		if (len <= maxChars) return 'feast'
+		return 'food-coma'
+	}
+
+	const updateFormStatus = () => {
+		const len = textarea.value.length
+		if (formStatus) formStatus.textContent = `MEM: ${len}/${maxChars} · ${memWord(len)}`
+	}
 
 	textarea.addEventListener('input', () => {
 		btnScreen.disabled = !textarea.value
 		btnClear.disabled = !textarea.value
+		updateFormStatus()
 
 		if (textarea.value.length > maxChars) {
 			setFontSize(modalBody, 80)
@@ -241,6 +270,7 @@ if (form) {
 
 	btnScreen.disabled = !textarea.value
 	btnClear.disabled = !textarea.value
+	updateFormStatus()
 
 	onLoadFocus(textarea)
 	modalHandler()

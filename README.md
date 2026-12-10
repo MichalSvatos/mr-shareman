@@ -9,6 +9,9 @@ Ever handed someone your email and watched them type it in, character by charact
 [![bIOYu4.md.png](https://iili.io/bIOYu4.md.png)](https://michalsvatos.github.io/mr-shareman)
 
 ## Changelog
+### v1.6.1
+- NEW - pip-boy readouts: MEM size words, modal SIGNAL state, CRT power-on
+
 ### v1.6.0
 - NEW - recent messages: last 5 shared texts (localStorage, per-device)
 

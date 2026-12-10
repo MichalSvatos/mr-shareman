@@ -189,8 +189,8 @@ body::after {
 	position: relative;
 }
 
-.app__form::after {
-	content: 'optimal around ' attr(data-length) ' chars';
+/* live readout: MEM: <count>/<target>, kept in sync by app.js */
+.app__form-status {
 	position: absolute;
 	right: 0;
 	top: calc(var(--gap) / 2);
@@ -279,6 +279,27 @@ body::after {
 	box-shadow: 0 0 20px -4px rgb(var(--color-primary));
 }
 
+.app__textarea::placeholder {
+	color: rgb(var(--color-supplement-02));
+}
+
+/* terminal prompt: blinks while idle, sits still while the caret is alive */
+.app__textarea:not(:focus)::placeholder {
+	animation: placeholder-blink 1.1s step-end infinite;
+}
+
+@keyframes placeholder-blink {
+	50% {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.app__textarea:not(:focus)::placeholder {
+		animation: none;
+	}
+}
+
 .app__message {
 	display: none;
 	background-color: rgb(var(--color-primary));
@@ -360,7 +381,7 @@ body::after {
 	align-items: stretch;
 	max-width: 100%;
 	border: 2px dashed rgb(var(--color-primary) / 25%);
-	background-color: rgb(var(--color-tertiary));
+	background-color: rgba(var(--color-tertiary) / 35%);
 	justify-content: space-between;
 }
 
@@ -454,6 +475,35 @@ body::after {
 
 .modal.is-visible {
 	display: flex;
+	animation: crt-power-on 200ms ease-out;
+}
+
+/* CRT power-on: blooms from a scanline, flickers, settles */
+@keyframes crt-power-on {
+	0% {
+		transform: scale(.85, .004);
+		filter: brightness(4);
+	}
+	40% {
+		transform: scale(1, 1);
+		filter: brightness(1.6);
+	}
+	55% {
+		filter: brightness(.8);
+	}
+	75% {
+		filter: brightness(1.2);
+	}
+	100% {
+		transform: scale(1, 1);
+		filter: brightness(1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.modal.is-visible {
+		animation: none;
+	}
 }
 
 /* Full-screen dialog: the global *:focus-visible rule would
@@ -493,6 +543,25 @@ body::after {
 	max-height: calc(100vh - (var(--gap) * 6));
 	letter-spacing: .05rem;
 	overflow: hidden;
+}
+
+/* HUD readout: tells the receiving phone what's on screen.
+   z-index 40 keeps it above the QR overlay (z 35) on tall-notch devices */
+.modal__status {
+	position: absolute;
+	top: max(calc(var(--gap) / 2), env(safe-area-inset-top) + calc(var(--gap) / 2));
+	left: 0;
+	right: 0;
+	text-align: left;
+	font-size: .6rem;
+	color: rgb(var(--color-primary) / 75%);
+	z-index: 40;
+	pointer-events: none;
+	padding-inline: var(--gap);
+}
+
+.modal.lights-on .modal__status {
+	color: rgb(var(--color-secondary) / 75%);
 }
 
 /* -- modal buttons */

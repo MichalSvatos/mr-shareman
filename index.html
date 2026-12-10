@@ -57,9 +57,10 @@
 		</span>
 	</h2>
 	<div id="form" class="app__form" data-length="140">
+		<span class="app__form-status js-form-status"></span>
 		<label for="text" class="app__label">Write what you wanna share</label>
-		<textarea class="app__textarea" name="" id="text" maxlength="1024"></textarea>
-		<p class="app__message">Message exceeds 140 characters.<br>Not a big deal, but trimming is advised.</p>
+		<textarea class="app__textarea" name="" id="text" maxlength="1024" placeholder="> awaiting input"></textarea>
+		<p class="app__message"><strong>140 chars exceeded.</strong><br><strong>Effect:</strong> text becomes smaller. <strong>Side effect:</strong> you notice.</p>
 		<div class="app__buttons">
 			<button class="app__button js-button-clear">Clear [X]</button>
 			<button class="app__button js-button-screen">> Show me!</button>
@@ -89,6 +90,7 @@
 	</p>
 </footer>
 <div class="modal js-modal" role="dialog" aria-modal="true" aria-label="Shared text" tabindex="-1">
+	<span class="modal__status js-modal-status"></span>
 	<button class="modal__button modal__button--close js-modal-close">
 		<svg width="24" height="24" stroke-width="1.5" fill="none" xmlns="http://www.w3.org/2000/svg" color="currentColor">
 			<path d="M6.758 17.243 12.001 12m5.243-5.243L12 12m0 0L6.758 6.757M12.001 12l5.243 5.243" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
