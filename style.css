@@ -475,7 +475,7 @@ body::after {
 
 .modal.is-visible {
 	display: flex;
-	animation: crt-power-on 200ms ease-out;
+	animation: crt-power-on 300ms ease-out;
 }
 
 /* CRT power-on: blooms from a scanline, flickers, settles */
@@ -500,8 +500,38 @@ body::after {
 	}
 }
 
+/* CRT power-off: collapses to a bright scanline, shrinks to a dot, dies */
+@keyframes crt-power-off {
+	0% {
+		transform: scale(1, 1);
+		filter: brightness(1);
+	}
+	45% {
+		transform: scale(1, .008);
+		filter: brightness(30);
+	}
+	75% {
+		transform: scale(.35, .008);
+		filter: brightness(100);
+	}
+	100% {
+		transform: scale(.008, .05);
+		filter: brightness(0);
+	}
+}
+
+/* keeps the modal rendered while the power-off plays;
+   forwards holds the dark end-frame until JS removes is-visible */
+.modal.is-closing {
+	animation: crt-power-off 300ms ease-in forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.modal.is-visible {
+		animation: none;
+	}
+
+	.modal.is-closing {
 		animation: none;
 	}
 }

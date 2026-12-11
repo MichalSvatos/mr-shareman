@@ -9,6 +9,9 @@ Ever handed someone your email and watched them type it in, character by charact
 [![bIOYu4.md.png](https://iili.io/bIOYu4.md.png)](https://michalsvatos.github.io/mr-shareman)
 
 ## Changelog
+### v1.6.3
+- NEW - CRT off animation for the modal window
+
 ### v1.6.2
 - FIX - clear button now resets MEM readout and disabled states
 - FIX - QR button no longer sticks on very long text

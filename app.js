@@ -113,6 +113,9 @@ const modalHandler = () => {
 }
 
 const openModal = (modalWindow, value) => {
+	// cancel a power-off still in flight (reopened within 250ms of closing)
+	modalWindow.classList.remove('is-closing')
+
 	const modalBody = modalWindow.querySelector('.js-modal-body')
 
 	modalBody.textContent = value
@@ -125,7 +128,15 @@ const openModal = (modalWindow, value) => {
 
 // Shared by the close button and ESC: hide the modal and drop the QR state
 const hideModal = () => {
-	modalWindow.classList.remove('is-visible')
+	modalWindow.classList.add('is-closing')
+
+	// hide for real once the CRT power-off has played (350ms > 200ms anim);
+	// if we reopened mid-close, is-closing is gone and this no-ops
+	setTimeout(() => {
+		if (!modalWindow.classList.contains('is-closing')) return
+		modalWindow.classList.remove('is-visible', 'is-closing')
+	}, 300)
+
 	qrCodeContainer.innerHTML = ""
 	qrCodeButton.classList.remove("is-active")
 	btnScreen.focus()
