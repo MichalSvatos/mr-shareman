@@ -9,6 +9,10 @@ Ever handed someone your email and watched them type it in, character by charact
 [![bIOYu4.md.png](https://iili.io/bIOYu4.md.png)](https://michalsvatos.github.io/mr-shareman)
 
 ## Changelog
+### v1.6.2
+- FIX - clear button now resets MEM readout and disabled states
+- FIX - QR button no longer sticks on very long text
+
 ### v1.6.1
 - NEW - pip-boy readouts: MEM size words, modal SIGNAL state, CRT power-on
 

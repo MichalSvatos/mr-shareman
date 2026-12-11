@@ -158,8 +158,12 @@ const buttonSwitch = (modalWindow) => {
 				if (!qrCodeContainer) return
 
 				if (qrCodeContainer.innerHTML === "") {
-					new QRCode(qrCodeContainer, e.currentTarget.dataset.value)
-
+					try {
+						new QRCode(qrCodeContainer, e.currentTarget.dataset.value)
+					} catch (err) {
+						// no QR fits more than ~1272 chars - the library throws, drop the toggle
+						e.currentTarget.classList.remove('is-active')
+					}
 				} else {
 					qrCodeContainer.innerHTML = ""
 
@@ -211,8 +215,11 @@ const fontSizeChanger = (modalBody) => {
 }
 
 // FORM -------------------------------------------------------
-const clearTextarea = (textarea) => {
-	textarea.value = ""
+// sets the value and fires input, so one handler keeps buttons, MEM
+// and the warning in sync (assigning .value alone fires nothing)
+const setFormValue = (textarea, value) => {
+	textarea.value = value
+	textarea.dispatchEvent(new Event('input'))
 }
 
 const onLoadFocus = (textarea) => {
@@ -265,7 +272,7 @@ if (form) {
 	})
 
 	btnClear.addEventListener('click', () => {
-		clearTextarea(textarea)
+		setFormValue(textarea, "")
 	})
 
 	btnScreen.disabled = !textarea.value
@@ -330,8 +337,7 @@ const renderRecents = () => {
 			const textarea = document.getElementById('text')
 			if (!textarea) return
 
-			textarea.value = value
-			textarea.dispatchEvent(new Event('input'))
+			setFormValue(textarea, value)
 			textarea.focus()
 		})
 
