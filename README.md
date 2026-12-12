@@ -9,6 +9,10 @@ Ever handed someone your email and watched them type it in, character by charact
 [![bIOYu4.md.png](https://iili.io/bIOYu4.md.png)](https://michalsvatos.github.io/mr-shareman)
 
 ## Changelog
+### v1.6.4
+- NEW - share or download the QR code from the modal
+- FIX - QR panel no longer clips the modal buttons on notched screens
+
 ### v1.6.3
 - NEW - CRT off animation for the modal window
 

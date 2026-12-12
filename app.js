@@ -99,6 +99,10 @@ const qrCodeContainer = document.getElementById('qr-code-container')
 const qrCodeButton = document.querySelector('.js-modal-qr')
 const btnScreen = document.querySelector('.js-button-screen')
 const modalStatus = document.querySelector('.js-modal-status')
+const shareButton = document.querySelector('.js-modal-share')
+// share glyph differs per platform - not 100% accurate, good enough for an icon
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+shareButton?.classList.add(isIOS ? 'is-ios' : 'is-android')
 
 // MODAL ------------------------------------------------------
 const SIGNAL_TEXT = '> SIGNAL: TEXT'
@@ -110,6 +114,7 @@ const modalHandler = () => {
 	closeModal(modalWindow)
 	buttonSwitch(modalWindow)
 	fontSizeChanger(modalBody)
+	shareButton?.addEventListener('click', shareQR)
 }
 
 const openModal = (modalWindow, value) => {
@@ -124,6 +129,7 @@ const openModal = (modalWindow, value) => {
 
 	// a fresh open is always text-only (hideModal drops the QR)
 	if (modalStatus) modalStatus.textContent = SIGNAL_TEXT
+	if (shareButton) shareButton.disabled = true
 }
 
 // Shared by the close button and ESC: hide the modal and drop the QR state
@@ -184,6 +190,8 @@ const buttonSwitch = (modalWindow) => {
 				if (modalStatus) {
 					modalStatus.textContent = qrCodeContainer.innerHTML === "" ? SIGNAL_TEXT : SIGNAL_QR
 				}
+
+				if (shareButton) shareButton.disabled = qrCodeContainer.innerHTML === ""
 			}
 
 			if (e.currentTarget.classList.contains("js-modal-lights")) {
@@ -191,6 +199,26 @@ const buttonSwitch = (modalWindow) => {
 			}
 		})
 	})
+}
+
+// The library already painted the QR onto a canvas - read it back as a
+// PNG and hand it to the native share sheet (or download it)
+const shareQR = async () => {
+	const canvas = qrCodeContainer?.querySelector('canvas')
+	if (!canvas) return
+
+	const url = canvas.toDataURL('image/png')
+	const blob = await (await fetch(url)).blob()
+	const file = new File([blob], 'qr.png', { type: 'image/png' })
+
+	if (navigator.canShare?.({ files: [file] })) {
+		navigator.share({ files: [file] }).catch(() => {})
+	} else {
+		const a = document.createElement('a')
+		a.href = url
+		a.download = 'qr.png'
+		a.click()
+	}
 }
 
 // Single source of truth for the modal font size:

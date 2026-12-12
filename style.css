@@ -582,7 +582,6 @@ body::after {
 	top: max(calc(var(--gap) / 2), env(safe-area-inset-top) + calc(var(--gap) / 2));
 	left: 0;
 	right: 0;
-	text-align: left;
 	font-size: .6rem;
 	color: rgb(var(--color-primary) / 75%);
 	z-index: 40;
@@ -661,12 +660,26 @@ body::after {
 	top: max(calc(var(--gap) / 2), env(safe-area-inset-top) + calc(var(--gap) / 2));
 }
 
-/* Fullscreen button - kept for a future feature
-.modal__button--fullscreen {
+.modal__button--share {
 	left: calc(var(--gap) / 2);
 	top: max(calc(var(--gap) / 2), env(safe-area-inset-top) + calc(var(--gap) / 2));
 }
-*/
+
+.modal__button--share .modal__button-icon--ios {
+	display: none;
+}
+
+.modal__button--share.is-ios .modal__button-icon--android {
+	display: none;
+}
+
+.modal__button--share.is-ios .modal__button-icon--ios {
+	display: block;
+}
+
+.modal__button--share:disabled {
+	display: none;
+}
 
 .modal__button--lights,
 .modal__button--qr {
@@ -700,7 +713,10 @@ body::after {
 	padding: var(--gap) var(--gap);
 	background-color: rgb(var(--color-tertiary));
 	position: fixed;
-	inset: calc(var(--gap) * 3) calc(var(--gap) / 2);
+	/* follow the safe area like the buttons do, so the panel never clips them */
+	inset: max(calc(var(--gap) * 3), env(safe-area-inset-top) + calc(var(--gap) * 3))
+		calc(var(--gap) / 2)
+		max(calc(var(--gap) * 3), env(safe-area-inset-bottom) + calc(var(--gap) * 3));
 	z-index: 35;
 	transform: translate3d(0, 0, 0); /* iOS Safari fix ... */
 }
