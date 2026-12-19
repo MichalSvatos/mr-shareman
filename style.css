@@ -19,6 +19,40 @@
 	--easing: ease-in-out;
 }
 
+html::before {
+	content: '';
+	position: fixed;
+	left: 0;
+	right: 0;
+	top: 0;
+	height: 5vh;
+	background:
+		linear-gradient(to bottom, transparent 0%, rgb(var(--color-primary) / .07) 75%, transparent 85%);
+	transform: translateY(-5vh);
+	animation: tv-roll 15s linear infinite;
+	pointer-events: none;
+	z-index: 50;
+}
+
+html::after {
+	content: '';
+	position: fixed;
+	left: 0;
+	right: 0;
+	top: 0;
+	height: 2vh;
+	background:
+		linear-gradient(to bottom, transparent 0%, rgb(var(--color-primary) / .15) 42%, transparent 52%);
+	transform: translateY(-5vh);
+	animation: tv-roll 10s linear infinite;
+	pointer-events: none;
+	z-index: 50;
+}
+
+@keyframes tv-roll {
+	to { transform: translateY(100vh); }
+}
+
 .update-banner.is-visible {
 	display: block;
 }
@@ -294,12 +328,6 @@ body::after {
 	}
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.app__textarea:not(:focus)::placeholder {
-		animation: none;
-	}
-}
-
 .app__message {
 	display: none;
 	background-color: rgb(var(--color-primary));
@@ -524,16 +552,6 @@ body::after {
    forwards holds the dark end-frame until JS removes is-visible */
 .modal.is-closing {
 	animation: crt-power-off 300ms ease-in forwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.modal.is-visible {
-		animation: none;
-	}
-
-	.modal.is-closing {
-		animation: none;
-	}
 }
 
 /* Full-screen dialog: the global *:focus-visible rule would
@@ -767,4 +785,15 @@ body::after {
     font-size: .85rem;
     letter-spacing: 1px;
 	display: none; /* hidden by default */
+}
+
+/* REDUCED MOTION
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+	.app__textarea:not(:focus)::placeholder,
+	.modal.is-visible,
+	.modal.is-closing,
+	html::before {
+		animation: none;
+	}
 }
